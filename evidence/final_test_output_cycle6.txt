@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /sessions/rcw-01pbsapjgnwy5bv6uxpneqv3/mnt/ceng497-campus-facility/tdd
+configfile: pytest.ini
+collecting ... collected 25 items
+
+tests/test_escalation.py::test_hazard_issue_unassigned_for_30_minutes_escalates_to_level_1 PASSED [  4%]
+tests/test_escalation.py::test_no_escalation_just_before_30_minutes PASSED [  8%]
+tests/test_escalation.py::test_non_hazard_issue_is_never_escalated PASSED [ 12%]
+tests/test_escalation.py::test_assigned_hazard_issue_is_not_escalated PASSED [ 16%]
+tests/test_escalation.py::test_level_1_is_not_repeated_when_it_was_already_done PASSED [ 20%]
+tests/test_escalation.py::test_level_2_goes_to_the_facilities_manager_after_60_minutes PASSED [ 24%]
+tests/test_escalation.py::test_no_level_2_just_before_60_minutes PASSED  [ 28%]
+tests/test_escalation.py::test_both_levels_are_created_when_the_check_was_down_for_75_minutes PASSED [ 32%]
+tests/test_run_check.py::test_failed_notification_is_retried_at_the_next_check PASSED [ 36%]
+tests/test_run_check.py::test_successful_notification_is_sent_only_once PASSED [ 40%]
+tests/test_time_zones.py::test_spring_forward_does_not_add_a_missing_hour PASSED [ 44%]
+tests/test_time_zones.py::test_fall_back_does_not_lose_the_repeated_hour PASSED [ 48%]
+extra_tests/test_escalation_extra.py::test_level_1_notifies_coordinator_on_duty_and_campus_security PASSED [ 52%]
+extra_tests/test_escalation_extra.py::test_level_2_notifies_only_the_facilities_manager PASSED [ 56%]
+extra_tests/test_escalation_extra.py::test_exactly_60_minutes_creates_level_2 PASSED [ 60%]
+extra_tests/test_escalation_extra.py::test_no_escalation_for_any_status_other_than_new[Assigned] PASSED [ 64%]
+extra_tests/test_escalation_extra.py::test_no_escalation_for_any_status_other_than_new[In progress] PASSED [ 68%]
+extra_tests/test_escalation_extra.py::test_no_escalation_for_any_status_other_than_new[Resolved] PASSED [ 72%]
+extra_tests/test_escalation_extra.py::test_no_escalation_for_any_status_other_than_new[Closed] PASSED [ 76%]
+extra_tests/test_escalation_extra.py::test_no_escalation_for_any_status_other_than_new[Rejected] PASSED [ 80%]
+extra_tests/test_escalation_extra.py::test_failed_level_1_does_not_block_level_2_and_is_retried_alone PASSED [ 84%]
+extra_tests/test_escalation_extra.py::test_a_failure_for_one_issue_does_not_stop_other_issues PASSED [ 88%]
+extra_tests/test_escalation_extra.py::test_failed_notification_leaves_the_record_set_unchanged PASSED [ 92%]
+extra_tests/test_escalation_extra.py::test_utc_aware_times_give_the_right_minutes PASSED [ 96%]
+extra_tests/test_escalation_extra.py::test_mixing_naive_and_aware_times_raises_an_error PASSED [100%]
+
+============================== 25 passed in 0.14s ==============================

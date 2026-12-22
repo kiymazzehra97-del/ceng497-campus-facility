@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/tddwork/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 10 items
+
+tests/test_escalation.py::test_hazard_issue_unassigned_for_30_minutes_escalates_to_level_1 PASSED [ 10%]
+tests/test_escalation.py::test_no_escalation_just_before_30_minutes PASSED [ 20%]
+tests/test_escalation.py::test_non_hazard_issue_is_never_escalated PASSED [ 30%]
+tests/test_escalation.py::test_assigned_hazard_issue_is_not_escalated PASSED [ 40%]
+tests/test_escalation.py::test_level_1_is_not_repeated_when_it_was_already_done PASSED [ 50%]
+tests/test_escalation.py::test_level_2_goes_to_the_facilities_manager_after_60_minutes PASSED [ 60%]
+tests/test_escalation.py::test_no_level_2_just_before_60_minutes PASSED  [ 70%]
+tests/test_escalation.py::test_both_levels_are_created_when_the_check_was_down_for_75_minutes PASSED [ 80%]
+tests/test_run_check.py::test_failed_notification_is_retried_at_the_next_check PASSED [ 90%]
+tests/test_run_check.py::test_successful_notification_is_sent_only_once PASSED [100%]
+
+============================== 10 passed in 0.02s ==============================

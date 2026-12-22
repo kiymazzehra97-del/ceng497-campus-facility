@@ -1,0 +1,44 @@
+== CYCLE 2 RED ==
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________________ test_no_escalation_just_before_30_minutes ___________________
+
+    def test_no_escalation_just_before_30_minutes():
+        result = due_escalations([make_issue(timedelta(minutes=29, seconds=59))], NOW, set())
+    
+>       assert result == []
+E       AssertionError: assert [Escalation(i...s_security'))] == []
+E         
+E         Left contains one more item: Escalation(issue_id=1, level=1, recipients=('coordinator_on_duty', 'campus_security'))
+E         Use -v to get more diff
+
+tests/test_escalation.py:27: AssertionError
+___________________ test_non_hazard_issue_is_never_escalated ___________________
+
+    def test_non_hazard_issue_is_never_escalated():
+        result = due_escalations([make_issue(timedelta(minutes=45), hazard=False)], NOW, set())
+    
+>       assert result == []
+E       AssertionError: assert [Escalation(i...s_security'))] == []
+E         
+E         Left contains one more item: Escalation(issue_id=1, level=1, recipients=('coordinator_on_duty', 'campus_security'))
+E         Use -v to get more diff
+
+tests/test_escalation.py:33: AssertionError
+_________________ test_assigned_hazard_issue_is_not_escalated __________________
+
+    def test_assigned_hazard_issue_is_not_escalated():
+        result = due_escalations([make_issue(timedelta(minutes=45), status="Assigned")], NOW, set())
+    
+>       assert result == []
+E       AssertionError: assert [Escalation(i...s_security'))] == []
+E         
+E         Left contains one more item: Escalation(issue_id=1, level=1, recipients=('coordinator_on_duty', 'campus_security'))
+E         Use -v to get more diff
+
+tests/test_escalation.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_escalation.py::test_no_escalation_just_before_30_minutes - ...
+FAILED tests/test_escalation.py::test_non_hazard_issue_is_never_escalated - A...
+FAILED tests/test_escalation.py::test_assigned_hazard_issue_is_not_escalated
+3 failed, 1 passed in 0.02s

@@ -1,0 +1,66 @@
+== CYCLE 6 RED ==
+
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /sessions/rcw-01pbsapjgnwy5bv6uxpneqv3/mnt/ceng497-campus-facility/tdd
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 12 items
+
+tests/test_escalation.py::test_hazard_issue_unassigned_for_30_minutes_escalates_to_level_1 PASSED [  8%]
+tests/test_escalation.py::test_no_escalation_just_before_30_minutes PASSED [ 16%]
+tests/test_escalation.py::test_non_hazard_issue_is_never_escalated PASSED [ 25%]
+tests/test_escalation.py::test_assigned_hazard_issue_is_not_escalated PASSED [ 33%]
+tests/test_escalation.py::test_level_1_is_not_repeated_when_it_was_already_done PASSED [ 41%]
+tests/test_escalation.py::test_level_2_goes_to_the_facilities_manager_after_60_minutes PASSED [ 50%]
+tests/test_escalation.py::test_no_level_2_just_before_60_minutes PASSED  [ 58%]
+tests/test_escalation.py::test_both_levels_are_created_when_the_check_was_down_for_75_minutes PASSED [ 66%]
+tests/test_run_check.py::test_failed_notification_is_retried_at_the_next_check PASSED [ 75%]
+tests/test_run_check.py::test_successful_notification_is_sent_only_once PASSED [ 83%]
+tests/test_time_zones.py::test_spring_forward_does_not_add_a_missing_hour FAILED [ 91%]
+tests/test_time_zones.py::test_fall_back_does_not_lose_the_repeated_hour FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_spring_forward_does_not_add_a_missing_hour ________________
+
+    def test_spring_forward_does_not_add_a_missing_hour():
+        created = datetime(2026, 3, 29, 1, 30, tzinfo=BERLIN)   # CET, before the jump
+        now = datetime(2026, 3, 29, 3, 5, tzinfo=BERLIN)        # CEST, 35 real minutes later
+        issue = Issue(id=1, hazard=True, status="New", created_at=created)
+    
+>       assert [e.level for e in due_escalations([issue], now, set())] == [1]  # not level 2
+E       assert [1, 2] == [1]
+E         
+E         Left contains one more item: 2
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               1,
+E         +     2,
+E           ]
+
+tests/test_time_zones.py:15: AssertionError
+________________ test_fall_back_does_not_lose_the_repeated_hour ________________
+
+    def test_fall_back_does_not_lose_the_repeated_hour():
+        created = datetime(2026, 10, 25, 1, 50, tzinfo=BERLIN)           # CEST
+        now = datetime(2026, 10, 25, 2, 35, tzinfo=BERLIN, fold=1)       # CET, 105 real minutes later
+        issue = Issue(id=1, hazard=True, status="New", created_at=created)
+    
+>       assert [e.level for e in due_escalations([issue], now, set())] == [1, 2]
+E       assert [1] == [1, 2]
+E         
+E         Right contains one more item: 2
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               1,
+E         -     2,
+E           ]
+
+tests/test_time_zones.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_time_zones.py::test_spring_forward_does_not_add_a_missing_hour
+FAILED tests/test_time_zones.py::test_fall_back_does_not_lose_the_repeated_hour
+========================= 2 failed, 10 passed in 0.16s =========================

@@ -1,0 +1,29 @@
+== CYCLE 4 RED ==
+.....F.F                                                                 [100%]
+=================================== FAILURES ===================================
+_________ test_level_2_goes_to_the_facilities_manager_after_60_minutes _________
+
+    def test_level_2_goes_to_the_facilities_manager_after_60_minutes():
+        result = due_escalations([make_issue(timedelta(minutes=60))], NOW, {(1, 1)})
+    
+>       assert len(result) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_escalation.py:53: AssertionError
+_____ test_both_levels_are_created_when_the_check_was_down_for_75_minutes ______
+
+    def test_both_levels_are_created_when_the_check_was_down_for_75_minutes():
+        result = due_escalations([make_issue(timedelta(minutes=75))], NOW, set())
+    
+>       assert [e.level for e in result] == [1, 2]
+E       assert [1] == [1, 2]
+E         
+E         Right contains one more item: 2
+E         Use -v to get more diff
+
+tests/test_escalation.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_escalation.py::test_level_2_goes_to_the_facilities_manager_after_60_minutes
+FAILED tests/test_escalation.py::test_both_levels_are_created_when_the_check_was_down_for_75_minutes
+2 failed, 6 passed in 0.02s

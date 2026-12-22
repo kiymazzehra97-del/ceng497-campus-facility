@@ -1,0 +1,18 @@
+== CYCLE 3 RED ==
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+____________ test_level_1_is_not_repeated_when_it_was_already_done _____________
+
+    def test_level_1_is_not_repeated_when_it_was_already_done():
+        result = due_escalations([make_issue(timedelta(minutes=45))], NOW, {(1, 1)})
+    
+>       assert result == []
+E       AssertionError: assert [Escalation(i...s_security'))] == []
+E         
+E         Left contains one more item: Escalation(issue_id=1, level=1, recipients=('coordinator_on_duty', 'campus_security'))
+E         Use -v to get more diff
+
+tests/test_escalation.py:46: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_escalation.py::test_level_1_is_not_repeated_when_it_was_already_done
+1 failed, 4 passed in 0.02s
